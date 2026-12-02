@@ -3,6 +3,16 @@ import re
 from textnode import TextNode, TextType
 
 
+def extract_title(markdown: str) -> str:
+    titles = re.findall(r"^# (.+)\n", markdown)
+    if len(titles) == 0:
+        raise ValueError("No title found in the given markdown!")
+    elif len(titles) > 1:
+        raise ValueError("Several h1 headers detected in the markdown!")
+    else:
+       return titles[0].strip()
+
+
 def split_nodes_delimiter(old_nodes: list[TextNode], delimiter: str, text_type: TextType) -> list[TextNode]:
     new_nodes = []
     for old_node in old_nodes:

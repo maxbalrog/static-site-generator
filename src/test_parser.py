@@ -3,6 +3,7 @@ import unittest
 from markdown_parser import (
     extract_markdown_images,
     extract_markdown_links,
+    extract_title,
     split_nodes_delimiter,
     split_nodes_image,
     split_nodes_link,
@@ -213,3 +214,13 @@ class TestTextToTextnode(unittest.TestCase):
             TextNode("link2", TextType.LINK, "https://link2.com"),
         ]
         self.assertEqual(text_nodes, expected_result)
+
+
+class TestExtractTitle(unittest.TestCase):
+    def test_with_title(self):
+        md = "# Here is the title "
+        title = extract_title(md)
+        self.assertEqual(
+            title,
+            "Here is the title"
+        )
