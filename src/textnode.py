@@ -54,8 +54,6 @@ def text_node_to_html_node(text_node: TextNode) -> LeafNode:
             tag = "img"
             text = ""
             props = {"src": text_node.url, "alt": text_node.text}
-        case _:
-            raise ValueError("Incorrect text type!")
 
     node = LeafNode(tag, text, props)
     return node
