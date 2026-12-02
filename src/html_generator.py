@@ -1,3 +1,6 @@
+import os
+import shutil
+
 from markdown_parser import extract_title
 from markdown_to_html import markdown_to_html_node
 
@@ -15,10 +18,23 @@ def generate_page(from_path: str, template_path: str, dest_path: str):
     content = html_node.to_html()
 
     title = extract_title(md)
-    print(title)
 
     html = template.replace("{{ Title }}", title)
     html = html.replace("{{ Content }}", content)
 
     with open(dest_path, "w") as f:
         f.write(html)
+
+
+def generate_pages_recursive(content_dir_path, template_path, dest_dir_path):
+    dirs_and_files = [os.path.join(content_dir_path, item) for item in os.listdir(content_dir_path)]
+    for item in dirs_and_files:
+        if os.path.isfile(item):
+            if item.endswith(".md"):
+                filename = item.replace(content_dir_path, dest_dir_path).replace(".md", ".html")
+                # os.mkdir(os.path.dirname(filename))
+                generate_page(item, "template.html", filename)
+        elif os.path.isdir(item):
+            new_dest = item.replace(content_dir_path, dest_dir_path)
+            os.mkdir(new_dest)
+            generate_pages_recursive(item, template_path, new_dest)

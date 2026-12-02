@@ -15,7 +15,7 @@ def parse_heading_tag(heading: str) -> tuple[str, str]:
 
 
 def parse_quote(quote: str) -> str:
-    text = quote.replace(">", "")
+    text = quote.replace(">", "").strip()
     return text
 
 
