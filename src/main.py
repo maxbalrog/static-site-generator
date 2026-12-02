@@ -1,10 +1,11 @@
 from textnode import TextNode, TextType
+from utils import copy_contents
 
 
 def main():
-    text = "Some sample text"
-    node = TextNode(text, TextType.BOLD, None)
-    print(node)
+    src = "static"
+    dst = "public"
+    copy_contents(src, dst)
 
 
 if __name__ == "__main__":
